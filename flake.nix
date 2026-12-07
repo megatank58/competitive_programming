@@ -34,6 +34,9 @@
             stdenv = pkgs.clangStdenv;
             packages = with pkgs; [
               clang-tools
+              (pkgs.writeShellScriptBin "gg" ''
+                exec g++ -std=c++23 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -D_GLIBCXX_DEBUG -Wall -Wextra -Wshadow -Wconversion "$@"
+              '')
             ];
           };
         }
